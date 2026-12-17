@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "ba2bedf67a50b749",
+        "id": "86305f659587c42b",
         "type": "tabs",
         "children": [
           {
-            "id": "426f44da44610631",
+            "id": "5c998adc778fb0b1",
             "type": "leaf",
             "state": {
-              "type": "graph",
+              "type": "empty",
               "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -76,7 +76,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 389.5
+    "width": 200
   },
   "right": {
     "id": "df5e6ab0d202abfc",
@@ -92,7 +92,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Welcome.md",
+                "file": "AI Conversations/CORE API/2026-07-14 Authentication Authorization and SSO IdP Brokering Feature Explained.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for Welcome"
+              "title": "Backlinks"
             }
           },
           {
@@ -154,21 +154,41 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Welcome.md",
+                "file": "AI Conversations/CORE API/2026-07-14 Authentication Authorization and SSO IdP Brokering Feature Explained.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of Welcome"
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "da4cfbb0cc670f0e",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
+          },
+          {
+            "id": "ea6670b2cf7e6c1d",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {},
+              "icon": "lucide-info",
+              "title": "File properties"
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 1016.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -179,47 +199,49 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "audio-recorder:Start/stop recording": false
+      "audio-recorder:Start/stop recording": false,
+      "obsidian-git:Open Git source control": false,
+      "copilot:Open Copilot Agent Chat": false,
+      "remotely-save:Remotely Save": false
     }
   },
-  "active": "426f44da44610631",
+  "active": "da4cfbb0cc670f0e",
   "lastOpenFiles": [
-    "AI Conversations/CORE API/2026-06-29 EF Core Hole.Id Key Error 500 in Prod.md",
-    "AI Conversations/CORE API/2026-04-22 Unit Tests Secretly Using Real SQL Server.md",
-    "Task Plan.md",
-    "AI Conversations/CORE API/2026-03-27 Deswik K92 Shift Integration API Design.md",
-    "Untitled 2",
-    "Untitled 1",
-    "Untitled",
-    "2026-09-09.md",
-    "Untitled.canvas",
-    "AI Conversations/CORE Web/2026-06-25 Upload Error Popup and CSV Import Mismatch.md",
-    "Untitled.base",
-    "AI Conversations/CORE API/2026-04-13 Park Log SQL Detective Queries.md",
-    "AI Conversations/CORE API/2026-08-27 SSO Enterprise Auth Ticket Breakdown.md",
-    "AI Conversations/CORE API/2026-08-04 Duplicate Rig Status Summaries Break Site Detail Page.md",
-    "AI Conversations/CORE API/2026-07-27 Stale Calibration Date and Rig Status Lost Update.md",
-    "AI Conversations/CORE API/2026-09-07 Production Hole Cleaning and Hole Ream Duration PRD Review.md",
-    "AI Conversations/CORE Web/2026-07-07 PRD Reamer Length Reconciliation Analysis and Executable Plan.md",
-    "AI Conversations/CORE Web/2026-06-26 Outstanding Length Excludes Recalculated Holes.md",
-    "AI Conversations/CORE Web/2026-07-07 Reamer Hierarchy Feature Explained.md",
-    "AI Conversations/CORE API/2026-09-03 Sync After Login Endpoints Feature Explained.md",
-    "AI Conversations/CORE API/2026-05-25 Sites API siteType Default and Drillers 403 Analysis.md",
-    "AI Conversations/CORE API/incident-report-shiftsummary-lambda.md",
-    "AI Conversations/CORE Web/2026-07-14 PRD Enterprise Authentication User Management Analysis.md",
-    "AI Conversations/CORE Web/2026-07-14 PRD Enterprise Authentication User Management Analysis.md.tmp.18116.cf84e0f8f2e9",
-    "AI Conversations/CORE Web/2026-08-27 BTokenRefresh Feature Explained.md",
-    "AI Conversations/CORE API/2026-07-14 Authentication Authorization and SSO IdP Brokering Feature Explained.md.tmp.82348.e3220334ade3",
+    "AI Conversations/CORE API/2026-12-02 Rig Health Services and Calibration Tables Feature Explained.md",
+    "AI Conversations/CORE API/2026-12-17 Lookout Boom Sensor Position Feature Explained.md.tmp.67040.c2fd3cb1d01e",
+    "AI Conversations/CORE API/2026-12-17 Lookout Boom Sensor Position Feature Explained.md.tmp.67040.4d03b6f26b77",
+    "AI Conversations/README.md.tmp.68348.78602513463b",
+    "AI Conversations/CORE API/2026-12-17 Lookout Boom Sensor Position Feature Explained.md",
+    "AI Conversations/CORE API/2026-12-17 Lookout Boom Sensor Position Feature Explained.md.tmp.68348.e9fbb43420fd",
+    "AI Conversations/CORE API/2026-12-02 Rig Health Services and Calibration Tables Feature Explained.md.tmp.30540.38c3d5368d1e",
+    "AI Conversations/CORE API/2026-12-02 Rig Health Services and Calibration Tables Feature Explained.md.tmp.30540.db2846577568",
+    "AI Conversations/CORE API/2026-12-02 Rig Health Services and Calibration Tables Feature Explained.md.tmp.30540.604e806ebca5",
+    "AI Conversations/CORE API/2026-12-02 Rig Health Services and Calibration Tables Feature Explained.md.tmp.30540.d96942f74856",
+    "AI Conversations/CORE API/2026-12-02 Rig Health Services and Calibration Tables Feature Explained.md.tmp.30540.19651ab250f6",
+    "AI Conversations/CORE API/2026-12-02 Rig Health Services and Calibration Tables Feature Explained.md.tmp.30540.ab99eee351dc",
+    "AI Conversations/CORE API/2026-11-25 Calibration Per Boom Feature Explained.md",
+    "AI Conversations/CORE API/2026-11-26 One Rig Status Record Per Rig Feature Explained.md",
+    "AI Conversations/Load Testing/2026-06-05 k6 Load Testing Setup for Core Sync.md",
+    "Casual Note for all purpose/PTE  practice.md",
+    "AI Conversations/DevOps & Workflow/2026-09-15 Keycloak Theme Deployment via Docker ECR ECS.md",
+    "AI Conversations/CORE API/2026-10-07 Users Missing in Keycloak Feature Explained.md",
+    "AI Conversations/CORE API/2026-10-07 Drilled Length Report Query Feature Explained.md",
+    "AI Conversations/CORE API/2026-11-13 Boom Entity and ShiftBoomCounters Feature Explained.md",
+    "AI Conversations/DevOps & Workflow/2026-11-04 Keycloak Local Upgrade Runbook.md",
+    "AI Conversations/DevOps & Workflow/2026-10-28 NET and Node Security Audit.md",
+    "AI Conversations/DevOps & Workflow/2026-11-03 Keycloak 20 to 26 Upgrade Plan.md",
+    "AI Conversations/DevOps & Workflow/2026-10-28 NET and Node Security Upgrade Plan.md",
+    "AI Conversations/DevOps & Workflow/2026-10-29 Security Scanning Standard Procedure.md",
+    "AI Conversations/DevOps & Workflow/Untitled.md",
+    "AI Conversations/DevOps & Workflow/2026-10-13 Keycloak Invalid Language Tag in Localization.md",
+    "AI Conversations/CORE Web/2026-06-24 bUnit Failures After BaseComponent Refactor.md",
+    "AI Conversations/Defect.md",
     "AI Conversations/CORE API/2026-07-14 Authentication Authorization and SSO IdP Brokering Feature Explained.md",
+    "AI Conversations/CORE API/2026-07-27 Stale Calibration Date and Rig Status Lost Update.md",
     "AI Conversations/CORE API/2026-05-05 How Authorization Flows from Core Web to Core API.md",
-    "AI Conversations/CORE Web/2026-08-06 Archived Plan Summary Metadata Table Implementation.md",
-    "AI Conversations/CORE Web/2026-08-12 Plan Data Metadata Table Refactor Executable Plan.md",
-    "AI Conversations/Claude Workflow Playbook.md",
-    "AI Conversations/CORE API/2026-06-25 PostShift SQL Timeout Analysis.md",
-    "AI Conversations/CORE API/2026-06-19 PreStartData Payload and Dynamic Form IDs.md",
-    "AI Conversations/CORE API/2026-07-14 Authentication Authorization and SSO IdP Brokering Feature Explained.md.tmp.23012.34566f88421a",
-    "AI Conversations/CORE Web/2026-07-14 PRD Enterprise Authentication User Management Analysis.md.tmp.88964.7481088199c4",
-    "AI Conversations/README.md.tmp.55844.9af5be31d928",
-    "AI Conversations/CORE Web/2026-07-09 Generic MetaDataTable Component Executable Plan.md.tmp.52856.329d7404d221"
+    "AI Conversations/CORE API/2026-04-29 Keycloak GetUsersForSite 403 Debugging.md",
+    "AI Conversations/CORE API/2026-05-25 Sites API siteType Default and Drillers 403 Analysis.md",
+    "AI Conversations/CORE API/2026-05-21 Drill Plan Upload NRE and Duplicate Ring Debugging.md",
+    "Untitled.canvas"
   ]
 }

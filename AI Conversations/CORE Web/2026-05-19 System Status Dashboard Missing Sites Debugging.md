@@ -23,3 +23,6 @@ The picker was showing sites that could never pass the gatekeepers → after `Lo
 
 ## Debugging pattern
 When "X shows in one place but not another", diff the exact API calls + parameters each page makes before diving into rendering logic.
+
+## Related
+- [[2026-12-15 System Status Row Unfold Feature Explained]] — what loads when a rig row is opened

@@ -117,6 +117,7 @@ For production change the realm list, e.g. `foreach ($r in "<prod-realm>") { ...
 - 2026-10-13 — "Where do I run kcadm?" / "password entered but it shows a Docker hint" → run via the local `kc-theme` container; the Docker banner is not an error.
 
 ## Related
+- [[2026-12-08 Localization Feature Explained]] — app-side localization (core-web resx + culture cookie), separate from the Keycloak theme
 - [[2026-09-15 Keycloak Theme Deployment via Docker ECR ECS]] — theme runbook (the `Hexagon-New` theme and its image deployment)
 - [[2026-07-14 Authentication Authorization and SSO IdP Brokering Feature Explained]] — realm configuration this theme sits on
 - [[2026-08-27 SSO Enterprise Auth Ticket Breakdown]] — ticket 4.4 realm runbook, 4.5 login theme

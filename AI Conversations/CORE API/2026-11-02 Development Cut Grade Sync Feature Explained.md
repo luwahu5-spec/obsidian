@@ -40,3 +40,4 @@ A development drive (tunnel) is advanced in cuts. The slope of the drive — its
 
 ## Related
 - [[2026-09-03 Sync After Login Endpoints Feature Explained]]
+- [[2026-12-09 Development Cut Comments Feature Explained]] - the cut's comment travels on the same POST, with the same full-replace behaviour

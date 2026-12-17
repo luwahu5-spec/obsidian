@@ -184,6 +184,13 @@ Three gates now apply: the IdP answers "who is this?"; the first two executions 
 - Token inspection: `Clients → web → Client scopes → Evaluate → Generate access token`.
 - "Unexpected error when authenticating with identity provider" = broker **callback** failure (secret/issuer/endpoint) — fires BEFORE the first-login flow, a pre-created user can't help; recheck Step 2.
 
+### AADSTS900971 "No reply address provided" (Freeport, 2026-11-27)
+**Takeaway: the Entra app the customer gave us has no usable Web redirect URI. Fix is on the customer's side; the client secret is not involved.**
+- Keycloak's authorize URL already carried `redirect_uri=https://cloak.minnovare.com/realms/corestaging/broker/Freeport/endpoint` and `client_id=12fee52a-…`, so Keycloak is configured correctly.
+- The error happens before sign-in, at the authorize step, where only client ID + redirect URI are sent. The secret is only used later (code-for-token exchange), so it cannot cause this.
+- Wrong/nonexistent client ID would give AADSTS700016 instead; a registered-but-different URI would give AADSTS50011. 900971 = the app (in their tenant) has no matching Web reply URL — empty list, wrong platform (SPA/Mobile), not saved, or the client ID belongs to a different app than the one they configured.
+- Customer checks: App registrations → app with that exact client ID → Authentication → **Web** platform → exact URI (alias is case-sensitive: `Freeport`) → Save. If all present: use the Correlation ID + Timestamp from the error page in their Entra sign-in logs.
+
 ## Q1 — What must change in user management
 Authorization: nothing. Provisioning:
 1. **CORE stays provisioning master**; user email = IdP email (the linking key).
@@ -204,6 +211,19 @@ Yes — reframed as per-customer/per-email-domain (site membership is only known
 
 Force SSO-only for a customer: create their users with no password credential (needs Q1.2) — the password form can then never succeed.
 
+## Future option — one Hexagon multi-tenant app (discussed 2026-11-27, not built)
+**Takeaway: switching to a single Hexagon-registered multi-tenant Entra app removes customer-side app configuration, but each customer's own tenant ID must still be stored — never Hexagon's.**
+- Why considered: per-customer app registrations depend on the customer configuring redirect URIs/secrets correctly (see AADSTS900971 above). With one Hexagon app, we own the redirect URIs and secret; the customer's admin only grants **admin consent** once.
+- What stays the same: the identity-first sign-in page (email → CORE says SSO → redirect with `login_hint`), so non-SSO customers never see a Microsoft button.
+- How login works: Keycloak sends users to `login.microsoftonline.com/organizations/...`; Microsoft signs them in **in their own tenant** (their branding, password, MFA). The token's `tid` is still the customer's tenant and `oid` is still their own object ID; the existing `tid`→`entra_tid` / `oid`→`entra_oid` mappers keep working.
+- Why the stored tenant ID matters even more: a multi-tenant app accepts users from *any* organisation, and the Entra email claim is admin-editable, so someone could make an account with a customer's email in their own tenant. `SsoTenantEnforcementMiddleware` (`entra_tid` must equal the customer's tenant) + `ExpectedOid` binding are what block that. Storing Hexagon's tenant ID instead would 403 every customer user.
+- Changes needed if adopted:
+  - Keycloak: one provider (e.g. alias `entra`) on the Hexagon app, `/organizations` endpoints, no fixed issuer validation (each tenant has its own issuer), same tid/oid mappers; first-broker-login must never create users (link existing only).
+  - CORE: `Customers.IdpAlias` has a unique filtered index (`HasIndex("IdpAlias").IsUnique().HasFilter("[IdpAlias] IS NOT NULL")`), so customers can't share one alias — drop the index or move the shared alias to config (keep per-customer aliases as the exception).
+  - Hexagon IT: publisher verification on the app (unverified multi-tenant apps are blocked by many tenants).
+- Trade-off: some customers' security policies forbid third-party multi-tenant apps; keep per-customer providers as a fallback for them.
+- Decision 2026-11-27: stay with per-customer providers for Freeport for now and see how it goes.
+
 ## Questions asked
 - 2026-07-14 — end-to-end auth/authz explanation + SSO IdP config + user-mgmt impact + per-site SSO → this note.
 - 2026-07-14 — stop auto-creation, reject unknown SSO users → Step 3 flow; verified with Google.
@@ -222,6 +242,8 @@ Force SSO-only for a customer: create their users with no password credential (n
   - The controller also never logs the typed email (tested in `SignInControllerTests` `LookupAsync_NeverLogsTheTypedEmail`).
 - 2026-10-15 — "SSO user in my company tenant always gets account mismatch unless Incognito — root cause?" → Work-account Microsoft/Windows SSO in the same tenant is used silently; Keycloak signs in the account linked to it. See the troubleshooting bullet.
 - 2026-10-22 — "SSO user under site 114: site_id in Keycloak but Access denied, and no entra_tid" → the `developer` provider had no tid/oid Attribute Importer mappers; adding them fixed it. See troubleshooting.
+- 2026-11-27 — "Freeport users get AADSTS900971 No reply address provided — what's behind it? Could the client ID/secret be wrong?" → customer's Entra app lacks the Web redirect URI; secret not involved at that step; client ID only if it points to a different app. See Step 4 → AADSTS900971.
+- 2026-11-27 — "Could we use one Hexagon multi-tenant app and put Hexagon's tenant ID in the DB?" → Yes to the shared app, no to Hexagon's tenant ID: keep each customer's own. See Future option.
 
 ## Related
 - [[2026-07-14 PRD Enterprise Authentication User Management Analysis]] — the Freeport/Entra PRD mapped onto this architecture
